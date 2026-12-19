@@ -71,6 +71,7 @@ export const  propertyData = {
     { id: 1, name: "Hébergement", slug: "hebergement", icon: "bed",      has_subcategories: true,  description: "Trouvez un endroit où dormir." },
     { id: 2, name: "Restaurant",  slug: "restaurant",  icon: "utensils", has_subcategories: false, description: "Découvrez des restaurants." },
     { id: 3, name: "Loisir",      slug: "loisir",      icon: "compass",  has_subcategories: true,  description: "Plages, bars, parcs et plus." },
+    { id: 4, name: "Maison à louer", slug: "maison-a-louer", icon: "house", has_subcategories: true, description: "Louez une maison pour votre séjour." },
   ],
 
   SubCategories: [
@@ -80,7 +81,7 @@ export const  propertyData = {
     { id: 3,  category_id: 1, name: "Résidence",      slug: "residence",     icon: "building-2" },
     { id: 4,  category_id: 1, name: "Chambre",        slug: "chambre",       icon: "door-open" },
     { id: 5,  category_id: 1, name: "Appartement",    slug: "appartement",   icon: "building" },
-    { id: 6,  category_id: 1, name: "Villa / Maison", slug: "villa-maison",  icon: "house" },
+    { id: 6,  category_id: 4, name: "Villa / Maison", slug: "villa-maison",  icon: "house" },
     { id: 7,  category_id: 1, name: "Bureau",         slug: "bureau",        icon: "briefcase" },
     // Restaurant : aucune sous-catégorie
     // Loisir
@@ -289,7 +290,7 @@ export const  propertyData = {
     // 6. VILLA / MAISON
     {
       id: 6,
-      category_id: 1,
+      category_id: 4,
       subcategory_id: 6,              // Villa / Maison
       owner_id: 1,
       tenant_id: null,

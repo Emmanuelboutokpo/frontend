@@ -75,7 +75,11 @@ export interface Tenant {
 // ---------------------------------------------------------------------
 // CATÉGORIES
 // ---------------------------------------------------------------------
-export type CategorySlug = "hebergement" | "restaurant" | "loisir";
+export type CategorySlug =
+  | "hebergement"
+  | "restaurant"
+  | "loisir"
+  | "maison-a-louer";
 
 export interface Category {
   id: EntityId;

@@ -338,6 +338,17 @@ export function extractEstablishmentItems(body: unknown): unknown[] {
   return asArray(value);
 }
 
+export function extractCategoryItems(body: unknown): unknown[] {
+  let value = unwrapApiValue(body);
+  if (isRecord(value)) {
+    value = firstValue(value.items, value.results, value.categories, value.data);
+  }
+  if (!Array.isArray(value)) {
+    throw new Error("L’API n’a pas renvoyé une liste de catégories valide.");
+  }
+  return value;
+}
+
 export function extractPhotos(value: unknown, establishmentId: EntityId): Photo[] {
   if (!isRecord(value)) return [];
   const gallery = firstValue(value.photos, value.images, value.gallery, value.cover_image, value.main_image);
@@ -440,6 +451,17 @@ export async function requestEstablishmentsApi(path: string, params?: URLSearchP
   const query = params?.toString();
   const response = await fetch(
     `${API_URL}${ESTABLISHMENTS_PATH}${path}${query ? `?${query}` : ""}`,
+    { headers: { Accept: "application/json" } }
+  );
+  const body: unknown = await response.json();
+  if (!response.ok) throw new Error(errorMessage(body, response.status));
+  return body;
+}
+
+export async function requestCategoriesApi(params?: URLSearchParams): Promise<unknown> {
+  const query = params?.toString();
+  const response = await fetch(
+    `${API_URL}/api/v1/categories${query ? `?${query}` : ""}`,
     { headers: { Accept: "application/json" } }
   );
   const body: unknown = await response.json();

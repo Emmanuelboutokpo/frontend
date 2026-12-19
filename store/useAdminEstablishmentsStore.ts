@@ -23,7 +23,7 @@ type ApiRecord = Record<string, unknown>;
 let establishmentListRequestId = 0;
 
 export interface ManagedEstablishmentsFilters {
-  category_type?: "restaurant" | "loisir";
+  category_type?: "restaurant" | "loisir" | "maison";
   category_id?: string;
   status?: EstablishmentStatus;
   q?: string;
@@ -233,10 +233,17 @@ function isAvailabilityStatus(value: unknown): value is AvailabilityStatus {
 function normalizeCategory(value: unknown): AdminCategory {
   if (!isRecord(value) || typeof value.id !== "string") throw new Error("Catégorie invalide reçue de l’API.");
   const image = value.img;
+  const name = asString(value.name);
+  const slug = asString(value.slug) || name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("fr")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
   return {
     id: value.id,
-    name: asString(value.name),
-    slug: asString(value.slug) || undefined,
+    name,
+    slug,
     icon: typeof value.icon === "string" ? value.icon : null,
     img: typeof image === "string"
       ? image
@@ -422,7 +429,7 @@ export const useAdminEstablishmentsStore = create<State>((set, get) => ({
     if (filters.q && filters.q.trim().length >= 2) params.set("q", filters.q.trim());
     const response = await request(`${ADMIN_MANAGED_ESTABLISHMENTS_PATH}?${params}`);
     if (!isRecord(response) || !Array.isArray(response.items)) {
-      throw new Error("L’API a renvoyé une liste de restaurants et loisirs invalide.");
+      throw new Error("L’API a renvoyé une liste d’établissements gérés invalide.");
     }
     return {
       items: response.items.map(normalizeEstablishment),

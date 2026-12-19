@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { ResultsHeader } from "./ResultsHeader";
 import { EstablishmentGrid } from "./EstablishmentGrid";
 import { Pagination } from "./Pagination";
-import { LayoutGrid, Bed, Utensils, Compass, LucideIcon } from "lucide-react";
+import { LayoutGrid, Bed, Utensils, Compass, LucideIcon, House } from "lucide-react";
 import { usePropertyStore, useCategories } from "@/store";
 import { FiltersSidebar } from "./FiltersSidebar";
 import { useUIStore } from "@/store/useUIStore";
@@ -24,6 +24,11 @@ const iconMap: Record<string, { icon: LucideIcon; color: string; subtitle: strin
     icon: Compass,
     color: "bg-emerald-100 text-emerald-700",
     subtitle: "Profitez de votre temps libre",
+  },
+  "maison-a-louer": {
+    icon: House,
+    color: "bg-emerald-100 text-emerald-700",
+    subtitle: "Découvrez des maisons uniques",
   },
 };
 
@@ -64,7 +69,7 @@ export function DesktopLayout() {
 
       <section className="bg-white shadow-sm sticky top-16 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2 lg:grid-cols-5">
             {/* Bouton Tous */}
             <button
               onClick={() => setCategory(null)}

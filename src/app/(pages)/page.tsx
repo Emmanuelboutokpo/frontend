@@ -96,6 +96,7 @@ export default function Home() {
     router.push(`/explorer`);
   };
 
+
   return <div className="overflow-hidden bg-white text-slate-900">
     <section className="relative isolate min-h-[510px] overflow-visible bg-[url('/images/hero11.jpg')] bg-cover bg-center">
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#042d5d]/90 via-[#0b4771]/60 to-[#081d39]/15" />
@@ -119,7 +120,7 @@ export default function Home() {
       <p className=" lg:hidden mb-3 text-sm text-slate-500">
         Choisissez votre envie et laissez BestReservs vous guider.
       </p>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-4">
         {data.Categories.map((category, index) => {
           const accent = categoryAccents[index];
           const Icon = accent.icon;

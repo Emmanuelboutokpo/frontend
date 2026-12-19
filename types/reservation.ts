@@ -15,7 +15,11 @@ export type PaymentMethod =
 
 export type PaymentStatus = "PAYE" | "EN_ATTENTE" | "REMBOURSE" | "ECHOUE";
 
-export type ReservationCategory = "HEBERGEMENT" | "RESTAURANT" | "LOISIR";
+export type ReservationCategory =
+  | "HEBERGEMENT"
+  | "RESTAURANT"
+  | "LOISIR"
+  | "MAISON_A_LOUER";
 
 export interface Reservation {
   id: number;

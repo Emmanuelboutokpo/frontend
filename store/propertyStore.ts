@@ -36,6 +36,7 @@ import {
 import {
   extractEstablishmentItems,
   extractPhotos,
+  extractCategoryItems,
   getCollectionPagination,
   getCollectionTotal,
   normalizeApiAmenity,
@@ -45,6 +46,7 @@ import {
   normalizeEstablishmentList,
   normalizeReviews,
   requestEstablishmentsApi,
+  requestCategoriesApi,
   unwrapApiValue,
 } from "../lib/establishments-api";
 
@@ -189,7 +191,7 @@ function updateDataWithApiEstablishments(
     establishments,
     data: {
       ...current,
-      Categories: mergeReferences(current.Categories, categories),
+      Categories: mergeById(current.Categories, categories),
       SubCategories: mergeReferences(current.SubCategories, subcategories),
       Amenities: mergeReferences(current.Amenities, amenities),
       Countries: mergeReferences(current.Countries, countries),
@@ -199,6 +201,36 @@ function updateDataWithApiEstablishments(
       Photos: replace ? photos : mergeById(current.Photos, photos),
     },
   };
+}
+
+async function fetchCategories(): Promise<Category[]> {
+  const params = new URLSearchParams({ limit: "100", offset: "0" });
+  const body = await requestCategoriesApi(params);
+  const rawItems = extractCategoryItems(body);
+  const pagination = getCollectionPagination(body);
+  const total = pagination.total ?? rawItems.length;
+  if (total > rawItems.length && (!pagination.limit || pagination.limit < 1)) {
+    throw new Error("L’API a renvoyé une pagination invalide pour les catégories.");
+  }
+
+  let offset = rawItems.length;
+  while (rawItems.length < total) {
+    const pageParams = new URLSearchParams(params);
+    pageParams.set("offset", String(offset));
+    const pageBody = await requestCategoriesApi(pageParams);
+    const pageItems = extractCategoryItems(pageBody);
+    if (pageItems.length === 0) {
+      throw new Error("L’API a renvoyé une page vide avant la fin des catégories.");
+    }
+    rawItems.push(...pageItems);
+    offset += pageItems.length;
+  }
+
+  const categories = rawItems.map(normalizeApiCategory);
+  if (categories.some((category) => category === undefined)) {
+    throw new Error("L’API a renvoyé une catégorie invalide.");
+  }
+  return categories.filter((category): category is Category => category !== undefined);
 }
 
 function buildEstablishmentQueryParams(
@@ -401,8 +433,12 @@ export const usePropertyStore = create<PropertyState>()(
             : {}),
         }));
         try {
-          const items = await fetchAllEstablishmentItems(buildEstablishmentQueryParams(query));
-          const result = updateDataWithApiEstablishments(get().data, { items }, true);
+          const [items, categories] = await Promise.all([
+            fetchAllEstablishmentItems(buildEstablishmentQueryParams(query)),
+            fetchCategories(),
+          ]);
+          const currentData = { ...get().data, Categories: categories };
+          const result = updateDataWithApiEstablishments(currentData, { items }, true);
           if (requestId === establishmentPageRequestId) {
             set({
               data: result.data,
@@ -438,13 +474,17 @@ export const usePropertyStore = create<PropertyState>()(
           },
         }));
         try {
-          const body = await requestEstablishmentsApi("", params);
+          const [body, categories] = await Promise.all([
+            requestEstablishmentsApi("", params),
+            fetchCategories(),
+          ]);
           const pagination = getCollectionPagination(body);
           if (pagination.total === undefined) {
             throw new Error("L’API n’a pas renvoyé le total des établissements.");
           }
           const items = extractEstablishmentItems(body);
-          const result = updateDataWithApiEstablishments(get().data, { items }, true);
+          const currentData = { ...get().data, Categories: categories };
+          const result = updateDataWithApiEstablishments(currentData, { items }, true);
           if (requestId === establishmentPageRequestId) {
             set({
               data: result.data,

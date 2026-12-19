@@ -63,6 +63,7 @@ export default function UserFavoritesPage() {
     { value: "HEBERGEMENT", label: "Hébergements", count: favorites.filter((f) => getCategorySlug(f) === "hebergement").length },
     { value: "RESTAURANT", label: "Restaurants", count: favorites.filter((f) => getCategorySlug(f) === "restaurant").length },
     { value: "LOISIR", label: "Loisirs", count: favorites.filter((f) => getCategorySlug(f) === "loisir").length },
+    { value: "maison-a-louer", label: "Maisons à louer", count: favorites.filter((f) => getCategorySlug(f) === "maison-a-louer").length },
   ];
 
   // ----- Groupement par pays + catégorie -----

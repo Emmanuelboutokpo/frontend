@@ -42,7 +42,7 @@ import {
   type PriceUnit,
 } from "@/types/establishment";
 
-type ManagedCategoryType = "restaurant" | "loisir";
+type ManagedCategoryType = "restaurant" | "loisir" | "maison";
 type ManagedFormValues = {
   name: string;
   slug: string;
@@ -95,6 +95,7 @@ function categoryType(category: { slug?: string; name: string }): ManagedCategor
     ?? category.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr");
   if (slug === "restaurant" || slug === "restaurants") return "restaurant";
   if (slug === "loisir" || slug === "loisirs") return "loisir";
+  if (slug === "maison" || slug === "maison-a-louer" || slug === "maisons-a-louer" || slug === "maison a louer") return "maison";
   return null;
 }
 
@@ -224,7 +225,12 @@ export default function AdminManagedEstablishmentsPage() {
   const selectedCategory = formCategories.find((category) => category.id === values.category_id);
   const selectedCategorySlug = selectedCategory?.slug?.toLocaleLowerCase("fr")
     ?? selectedCategory?.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr");
-  const isAccommodation = selectedCategorySlug === "hebergement" || selectedCategorySlug === "hébergement";
+  const isAccommodation = selectedCategorySlug === "hebergement"
+    || selectedCategorySlug === "hébergement"
+    || selectedCategorySlug === "maison"
+    || selectedCategorySlug === "maison-a-louer"
+    || selectedCategorySlug === "maison a louer"
+    || selectedCategorySlug === "maisons-a-louer";
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -240,7 +246,7 @@ export default function AdminManagedEstablishmentsPage() {
       setRows(result.items);
       setTotal(result.total);
     } catch (loadError) {
-      setError(loadError instanceof Error ? loadError.message : "Le chargement des restaurants et loisirs a échoué.");
+      setError(loadError instanceof Error ? loadError.message : "Le chargement des établissements a échoué.");
     } finally {
       setLoading(false);
     }
@@ -400,9 +406,9 @@ export default function AdminManagedEstablishmentsPage() {
   return (
     <div className="space-y-6">
       <AdminPageHeader
-        breadcrumbs={[{ label: "Dashboard", href: "/admin" }, { label: "Restaurants et loisirs" }]}
-        title="Restaurants et loisirs"
-        description="L’administration crée et gère les restaurants et lieux de loisirs. Les hébergements restent gérés dans l’espace propriétaire."
+        breadcrumbs={[{ label: "Dashboard", href: "/admin" }, { label: "Restaurants, loisirs et maisons à louer" }]}
+        title="Restaurants, loisirs et maisons à louer"
+        description="L’administration crée et gère les restaurants, les lieux de loisirs et les maisons à louer."
         actions={[{ label: "Ajouter un établissement", icon: Plus, onClick: openCreate }]}
       />
 
@@ -413,12 +419,13 @@ export default function AdminManagedEstablishmentsPage() {
         </label>
         <Select value={categoryTypeFilter} onValueChange={(value) => { setPage(1); setCategoryTypeFilter(value as ManagedCategoryType | "ALL"); }}>
           <SelectTrigger className="h-10 w-full rounded-xl border-slate-200 bg-white sm:w-52">
-            <SelectValue placeholder="Restaurants et loisirs" />
+            <SelectValue placeholder="Toutes les catégories gérées" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="ALL">Restaurants et loisirs</SelectItem>
+            <SelectItem value="ALL">Toutes les catégories gérées</SelectItem>
             <SelectItem value="restaurant">Restaurants</SelectItem>
             <SelectItem value="loisir">Loisirs</SelectItem>
+            <SelectItem value="maison">Maisons à louer</SelectItem>
           </SelectContent>
         </Select>
         <Select value={statusFilter} onValueChange={(value) => { setPage(1); setStatusFilter(value as EstablishmentStatus | "ALL"); }}>
@@ -438,7 +445,7 @@ export default function AdminManagedEstablishmentsPage() {
         data={rows}
         columns={columns}
         selectable={false}
-        emptyMessage={loading ? "Chargement des établissements..." : "Aucun restaurant ou lieu de loisirs trouvé."}
+        emptyMessage={loading ? "Chargement des établissements..." : "Aucun établissement trouvé."}
         onRowClick={(item) => void openDetails(item)}
       />
       {loading && <p role="status" className="text-center text-xs text-slate-500"><Loader2 className="mr-1 inline h-3.5 w-3.5 animate-spin" />Chargement…</p>}
@@ -456,7 +463,7 @@ export default function AdminManagedEstablishmentsPage() {
                   {selected ? "Modifier l’établissement" : "Créer un établissement"}
                 </DialogTitle>
                 <DialogDescription className="mt-1 max-w-2xl leading-relaxed">
-                  Renseignez les informations, la localisation, les équipements et les photos du restaurant ou du lieu de loisirs.
+                  Renseignez les informations, la localisation, les équipements et les photos de l’établissement.
                 </DialogDescription>
               </div>
             </div>

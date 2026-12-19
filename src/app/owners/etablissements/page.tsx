@@ -213,14 +213,17 @@ export default function AdminEstablishmentsPage() {
     () => categories.filter((category) => {
       const slug = category.slug?.toLocaleLowerCase("fr")
         ?? category.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr");
-      return slug === "hebergement";
+      return slug === "hebergement"
+        || slug === "maison-a-louer"
+        || slug === "maison a louer"
+        || slug === "maison";
     }),
     [categories],
   );
 
   const openCreate = () => {
     setSelected(null);
-    setValues({ ...EMPTY_FORM, category_id: categories[0]?.id ?? "", location_id: locations[0]?.id ?? "" });
+    setValues({ ...EMPTY_FORM, category_id: formCategories[0]?.id ?? "", location_id: locations[0]?.id ?? "" });
     setSelectedPhotos([]);
     setCoverPhotoId(null);
     setSelectedCoverIndex(null);
@@ -247,7 +250,7 @@ export default function AdminEstablishmentsPage() {
       if (values.name.trim().length < 2) return "Le nom doit contenir au moins 2 caractères.";
       if (values.slug.trim().length < 2) return "Le slug doit contenir au moins 2 caractères.";
       if (!formCategories.some((category) => category.id === values.category_id)) {
-        return "Les restaurants et lieux de loisirs sont créés par l’administration.";
+        return "Cette catégorie n’est pas disponible pour les propriétaires.";
       }
       if (values.currency.trim().length !== 3) return "La devise doit contenir exactement 3 lettres.";
     }

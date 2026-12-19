@@ -125,4 +125,5 @@ export const CATEGORY_STYLES_EST: Record<
   HEBERGEMENT: { label: "Hébergement", className: "bg-blue-50 text-blue-700 border-blue-200" },
   RESTAURANT: { label: "Restaurant", className: "bg-orange-50 text-orange-700 border-orange-200" },
   LOISIR: { label: "Loisir", className: "bg-violet-50 text-violet-700 border-violet-200" },
+  MAISON_A_LOUER: { label: "Maison à louer", className: "bg-amber-50 text-amber-700 border-amber-200" },
 };

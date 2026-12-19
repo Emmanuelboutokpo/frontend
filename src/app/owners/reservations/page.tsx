@@ -101,6 +101,7 @@ function readableCategory(category: string | null): string {
     HEBERGEMENT: "Hébergement",
     RESTAURANT: "Restaurant",
     LOISIR: "Loisir",
+    MAISON_A_LOUER: "Maison à louer",
   };
   return labels[category.toUpperCase()] ?? category.replaceAll("_", " ");
 }

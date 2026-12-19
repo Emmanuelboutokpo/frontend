@@ -128,7 +128,7 @@ export function RecommendationsTabs() {
   const toggleFavorite = usePropertyStore((s) => s.toggleFavorite);
 
   const [activeCategory, setActiveCategory] = useState<
-    "HEBERGEMENT" | "RESTAURANT" | "LOISIR"
+    "HEBERGEMENT" | "RESTAURANT" | "LOISIR" | "MAISON_A_LOUER"
   >("HEBERGEMENT");
 
   // Récupère les 4 établissements les mieux notés par catégorie
@@ -138,7 +138,9 @@ export function RecommendationsTabs() {
         ? 1
         : activeCategory === "RESTAURANT"
         ? 2
-        : 3;
+        : activeCategory === "LOISIR"
+        ? 3
+        : 4;
 
     return [...data.Establishments]
       .filter((e) => e.status === "APPROVED" && e.category_id === catId)
@@ -150,6 +152,7 @@ export function RecommendationsTabs() {
     { value: "HEBERGEMENT", label: "Hébergements" },
     { value: "RESTAURANT", label: "Restaurants" },
     { value: "LOISIR", label: "Loisirs" },
+    { value: "MAISON_A_LOUER", label: "Maisons à louer" },
   ] as const;
 
   return (

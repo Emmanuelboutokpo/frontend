@@ -37,6 +37,7 @@ type Category =
   | "hebergement"
   | "restaurant"
   | "loisir"
+  | "maison-a-louer"
 
 function HeroSearch({destinations,}: { destinations: string[]}) {
   const router = useRouter()
@@ -121,7 +122,7 @@ function HeroSearch({destinations,}: { destinations: string[]}) {
           .some((value) => value?.toLocaleLowerCase() === destination.trim().toLocaleLowerCase())
       )
       const guestValue =
-        category === "hebergement"
+        category === "hebergement" || category === "maison-a-louer"
           ? guests
           : category === "restaurant"
             ? restaurantPeople
@@ -133,8 +134,8 @@ function HeroSearch({destinations,}: { destinations: string[]}) {
         locationId: selectedCountry?.id ?? selectedEstablishmentLocation?.location_id,
         countryId: selectedCountry?.id,
         destination: destination.trim() || undefined,
-        checkIn: category === "hebergement" && arrival ? formatDateForUrl(arrival) : undefined,
-        checkOut: category === "hebergement" && departure ? formatDateForUrl(departure) : undefined,
+        checkIn: (category === "hebergement" || category === "maison-a-louer") && arrival ? formatDateForUrl(arrival) : undefined,
+        checkOut: (category === "hebergement" || category === "maison-a-louer") && departure ? formatDateForUrl(departure) : undefined,
         reservationDate:
           category === "restaurant" && restaurantDate
             ? formatDateForUrl(restaurantDate)
@@ -224,6 +225,42 @@ function HeroSearch({destinations,}: { destinations: string[]}) {
             disabled={(date) =>
               date < (arrival ?? new Date())
             }
+          />
+
+          <GuestsField
+            label="Voyageurs"
+            value={guests}
+            onChange={setGuests}
+          />
+
+          <SearchButton loading={searchLoading} />
+        </div>
+      )}
+
+      {/* ================================================= */}
+      {/* MAISONS À LOUER */}
+      {/* ================================================= */}
+
+      {category === "maison-a-louer" && (
+        <div className="grid gap-2 pt-2 sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr_1fr_auto] lg:items-end">
+          <DestinationField
+            destination={destination}
+            setDestination={setDestination}
+            destinations={destinations}
+          />
+
+          <DateField
+            label="Arrivée"
+            date={arrival}
+            setDate={setArrival}
+            disabled={(date) => date < new Date()}
+          />
+
+          <DateField
+            label="Départ"
+            date={departure}
+            setDate={setDeparture}
+            disabled={(date) => date < (arrival ?? new Date())}
           />
 
           <GuestsField
