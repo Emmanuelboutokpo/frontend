@@ -315,3 +315,84 @@
 .read-the-docs {
   color: #888;
 }
+
+.legal-content {
+  display: grid;
+  gap: 2rem;
+}
+
+.legal-content section + section {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 2rem;
+}
+
+.legal-content h2 {
+  color: #0f172a;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.legal-content p,
+.legal-content li {
+  color: #475569;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+.legal-content p + p {
+  margin-top: 0.75rem;
+}
+
+.legal-content ul {
+  display: grid;
+  gap: 0.5rem;
+  list-style: disc;
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.legal-content a {
+  color: #047857;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #a7f3d0;
+  text-underline-offset: 3px;
+}
+
+.legal-content a:hover {
+  color: #065f46;
+}
+
+.legal-content dl {
+  display: grid;
+  margin-top: 1rem;
+}
+
+.legal-content dl > div {
+  display: grid;
+  gap: 0.25rem;
+  border-bottom: 1px solid #f1f5f9;
+  padding: 1rem 0;
+}
+
+.legal-content dt {
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.legal-content dd {
+  color: #334155;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+@media (min-width: 640px) {
+  .legal-content dl > div {
+    grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 1.2fr);
+    gap: 1rem;
+  }
+}

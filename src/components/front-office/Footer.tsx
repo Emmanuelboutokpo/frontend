@@ -43,13 +43,13 @@ export default function Footer() {
           <h2 className="text-sm font-extrabold">Légal</h2>
           <ul className="mt-4 space-y-2.5 text-sm text-white/70">
             <li>
-              <a href="#" className="transition hover:text-[#f6ad2e]">Conditions d&apos;utilisation</a>
+              <Link href="/legal/conditions-utilisation" className="transition hover:text-[#f6ad2e]">Conditions d&apos;utilisation</Link>
             </li>
             <li>
-              <a href="#" className="transition hover:text-[#f6ad2e]">Politique de confidentialité</a>
+              <Link href="/legal/politique-de-confidentialite" className="transition hover:text-[#f6ad2e]">Politique de confidentialité</Link>
             </li>
             <li>
-              <a href="#" className="transition hover:text-[#f6ad2e]">Mentions légales</a>
+              <Link href="/legal/mentions-legales" className="transition hover:text-[#f6ad2e]">Mentions légales</Link>
             </li>
           </ul>
         </div>
